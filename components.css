@@ -1,0 +1,438 @@
+/* Card component */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* Badge component */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border: 1px solid rgba(124, 140, 255, 0.25);
+}
+
+/* ==========================================================================
+   Thingraph unified demo component kit (tg-*)
+   ========================================================================== */
+
+.tg-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tg-icon--lg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Buttons */
+.tg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.tg-btn:hover:not(:disabled):not(.is-disabled):not(.disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-text-primary);
+}
+
+.tg-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.tg-btn:disabled,
+.tg-btn.is-disabled,
+.tg-btn.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tg-btn--primary {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.tg-btn--primary:hover:not(:disabled):not(.is-disabled):not(.disabled) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.tg-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.tg-btn--ghost:hover:not(:disabled):not(.is-disabled) {
+  background: rgba(124, 140, 255, 0.12);
+  border-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.tg-btn--icon {
+  width: 32px;
+  padding: 0;
+}
+
+.tg-btn--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.tg-btn--icon.tg-btn--sm {
+  width: 28px;
+  padding: 0;
+}
+
+.tg-btn.is-active {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Segmented control (replaces legacy white .top-bar-btn groups) */
+.tg-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgba(16, 20, 31, 0.88);
+  backdrop-filter: saturate(150%) blur(12px);
+  box-shadow: var(--shadow-md);
+}
+
+.tg-segmented__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.tg-segmented__item:hover {
+  color: var(--color-text-primary);
+  background: rgba(124, 140, 255, 0.12);
+}
+
+.tg-segmented__item.is-active {
+  color: #ffffff;
+  background: var(--color-primary-dark);
+  border-color: rgba(124, 140, 255, 0.4);
+}
+
+/* Floating control bar over viewer canvas */
+.tg-floating-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+
+/* Tabs */
+.tg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+}
+
+.tg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.tg-tab:hover {
+  color: var(--color-text-primary);
+  background: rgba(124, 140, 255, 0.1);
+}
+
+.tg-tab.is-active {
+  color: #ffffff;
+  background: var(--color-primary-dark);
+}
+
+/* File upload button */
+.tg-upload {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tg-upload input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Panel & overlay card */
+.tg-panel {
+  background: rgba(19, 24, 38, 0.92);
+  backdrop-filter: saturate(150%) blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Form controls */
+.tg-input,
+.tg-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: #0d111b;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  transition: border-color var(--transition-base);
+}
+
+.tg-input:focus,
+.tg-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.tg-select option {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+}
+
+/* Dropzone */
+.tg-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--color-border-strong);
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.tg-dropzone:hover,
+.tg-dropzone.is-dragging {
+  border-color: var(--color-primary);
+  background: rgba(124, 140, 255, 0.08);
+  color: var(--color-text-primary);
+}
+
+/* Hotpoint overlay (used in dwg_0 / dxf_0) */
+.tg-hotpoint-dot {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  background-color: var(--color-primary);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.35);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.tg-hotpoint-dot:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(124, 140, 255, 0.45);
+}
+
+.tg-hotpoint-panel {
+  min-width: 160px;
+  padding: 8px 12px;
+  position: absolute;
+  left: 24px;
+  top: -12px;
+  color: var(--color-text-primary);
+  background: rgba(19, 24, 38, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Toast notification */
+.tg-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: rgba(19, 24, 38, 0.96);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tweakpane dark theme alignment */
+.tp-dfwv {
+  --tp-base-background-color: #131826;
+  --tp-base-shadow-color: rgba(0, 0, 0, 0.45);
+  --tp-button-background-color: #1d2438;
+  --tp-button-background-color-active: #5b6cff;
+  --tp-button-background-color-focus: #26304a;
+  --tp-button-background-color-hover: #26304a;
+  --tp-button-foreground-color: #e8ebf3;
+  --tp-container-background-color: rgba(124, 140, 255, 0.08);
+  --tp-container-background-color-active: rgba(124, 140, 255, 0.16);
+  --tp-container-background-color-focus: rgba(124, 140, 255, 0.14);
+  --tp-container-background-color-hover: rgba(124, 140, 255, 0.12);
+  --tp-container-foreground-color: #e8ebf3;
+  --tp-groove-foreground-color: #232a3b;
+  --tp-input-background-color: #0d111b;
+  --tp-input-background-color-active: #161d2f;
+  --tp-input-background-color-focus: #161d2f;
+  --tp-input-background-color-hover: #131929;
+  --tp-input-foreground-color: #e8ebf3;
+  --tp-label-foreground-color: #9aa3b8;
+  --tp-monitor-background-color: #0d111b;
+  --tp-monitor-foreground-color: #7c8cff;
+  top: 56px !important;
+  right: 12px !important;
+}
+
+/* JSONEditor dark theme overrides (used by dwg_json_viewer.html) */
+div.jsoneditor {
+  border-color: var(--color-border) !important;
+  background-color: var(--color-bg-card) !important;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+div.jsoneditor-menu {
+  background-color: var(--color-bg-raised) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+div.jsoneditor-navigation-bar {
+  background-color: #0d111b !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  color: var(--color-text-secondary) !important;
+}
+
+div.jsoneditor-tree,
+div.jsoneditor textarea.jsoneditor-text {
+  background-color: #0d111b !important;
+  color: var(--color-text-primary) !important;
+}
+
+div.jsoneditor-field,
+div.jsoneditor-value {
+  color: var(--color-text-primary) !important;
+}
+
+div.jsoneditor-value.jsoneditor-string {
+  color: #5ee0a7 !important;
+}
+
+div.jsoneditor-value.jsoneditor-number {
+  color: #d39cf5 !important;
+}
+
+div.jsoneditor-value.jsoneditor-boolean {
+  color: #7c8cff !important;
+}
+
+div.jsoneditor-value.jsoneditor-null {
+  color: #9aa3b8 !important;
+}
+
+tr.jsoneditor-highlight,
+tr.jsoneditor-selected {
+  background-color: rgba(124, 140, 255, 0.14) !important;
+}
+
+div.jsoneditor-search input {
+  background: #0d111b !important;
+  color: var(--color-text-primary) !important;
+}

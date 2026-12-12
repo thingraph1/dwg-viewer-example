@@ -1,106 +1,117 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <meta
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
-      name="viewport"
-    />
-    <link rel="icon" href="./favicon.ico" />
-    <link rel="stylesheet" type="text/css" href="./global.css" />
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport" />
+    <meta name="theme-color" content="#090c14" />
+    <title>x-viewer – DWG / DXF / PDF Viewer</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="./layout.css" />
+    <link rel="stylesheet" href="./global.css" />
+    <script src="./libs/pdf/pdf.min.js"></script>
+    <script type="module" src="./site-chrome.js"></script>
     <style>
         #myCanvas {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             overflow: hidden;
         }
-        .upload-btn {
-            margin-top: 2em;
-            display: inline-block;
+
+        .upload-overlay {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
         }
 
-        .upload-btn button {
-            width: 0.1px;
-            height: 0.1px;
-            opacity: 0;
+        .upload-overlay__name {
+            color: var(--color-text-secondary);
+            font-size: 12.5px;
         }
 
-        .upload-btn label {
-            color: #353535;
-            background: gray;
-            border: 1px solid #353535;
-            border-radius: 3px;
-            /*transition: ease 0.2s background-color;*/
-            font-size: 1rem;
-            font-weight: 700;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            cursor: pointer;
-            display: inline-block;
-            overflow: hidden;
-            padding: 0.625rem 1.25rem;
+        .upload-overlay .tg-upload {
+            pointer-events: auto;
         }
 
-        .upload-btn label:hover {
-            background: #DDD;
-        }
 
-        .upload-btn svg {
-            width: 1em;
-            height: 1em;
-            vertical-align: middle;
-            fill: currentColor;
-            margin-top: -0.25em;
-            margin-right: 0.25em;
-        }
 
         .markup-toolbar {
             position: absolute;
-            right: 5px;
-            top: 10%;
-            background-color: #eee;
+            right: 12px;
+            top: 56px;
+            z-index: 12;
+            padding: 6px;
+            background: rgba(19, 24, 38, 0.92);
+            backdrop-filter: saturate(150%) blur(10px);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
         }
+
         .toolbar-item {
             padding: 2px 0;
         }
+
         .toolbar-item span {
             text-align: center;
             display: inline-block;
-            padding: 5px 5px;
-            border-radius: 4px;
-            width: 5em;
-            color: #666666;
+            padding: 5px 8px;
+            border-radius: var(--radius-sm);
+            min-width: 6em;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: background-color var(--transition-base), color var(--transition-base);
         }
+
+        .toolbar-item span:hover {
+            background: var(--color-primary-light);
+            color: var(--color-text-primary);
+        }
+
         .toolbar-item .toolbar-item-active {
-            background-color: #2c7be5;
+            background-color: var(--color-primary-dark);
             color: #ffffff;
+        }
+
+        .pdf-page-bar {
+            position: absolute;
+            right: 16px;
+            top: 56px;
+            z-index: 12;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            font-size: 13px;
         }
     </style>
 </head>
 
-<body>
-    <div id="app">
+<body class="demo-shell" data-demo-title="DWG / DXF / PDF Viewer" data-demo-doc="https://docs.thingraph.site/guide/dwg">
+    <div id="app" class="demo-viewport">
         <div id="myCanvas"></div>
-    </div>
-    <div style="position: absolute; top: 10px; opacity: 0.6; width: 100%; text-align: center; pointer-events: none;">
-        <div id="currentFileName" style="margin-top: 4px; color: #eeeeee; font-size: 14px;"></div>
-        <div class="upload-btn" id="uploadBtn" style="pointer-events: auto;">
-            <button id="uploadModelFile" type="button">Click to upload dwg/dxf/pdf file(s)</button>
-            <label for="uploadModelFile" title="Choose one or more dwg/dxf/pdf files to load">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewBox="0 0 20 17">
-                    <path
-                        d="M10 0l-5.2 4.9h3.3v5.1h3.8v-5.1h3.3l-5.2-4.9zm9.3 11.5l-3.2-2.1h-2l3.4 2.6h-3.5c-.1 0-.2.1-.2.1l-.8 2.3h-6l-.8-2.2c-.1-.1-.1-.2-.2-.2h-3.6l3.4-2.6h-2l-3.2 2.1c-.4.3-.7 1-.6 1.5l.6 3.1c.1.5.7.9 1.2.9h16.3c.6 0 1.1-.4 1.3-.9l.6-3.1c.1-.5-.2-1.2-.7-1.5z">
-                    </path>
-                </svg>
-                <span>Upload dwg/dxf/pdf</span>
-            </label>
+        <div class="upload-overlay">
+            <div id="currentFileName" class="upload-overlay__name"></div>
+            <div class="tg-upload" id="uploadBtn">
+                <button id="uploadModelFile" type="button" class="tg-btn tg-btn--primary" title="Choose one or more dwg/dxf/pdf files to load">
+                    <svg class="tg-icon" aria-hidden="true"><use href="./images/icons.svg#tabler-upload"></use></svg>
+                    <span>Open DWG / DXF / PDF</span>
+                </button>
+            </div>
         </div>
-        <!-- <div style="margin-top: 1em; pointer-events: auto; width: fit-content; left: calc(50% - 200px); position: absolute;">
-            <input id="fileUrlInput" style="display: inline-block; width: 20em; height: 2em; border: 1px solid gray; padding: 0 5px;">
-            <button
-                style="width: 8em; height: 2em; color: #fff; opacity: 1; background: #000; cursor: pointer;"
-                id="loadDxf">Load dwg/dxf/pdf
-            </button>
-        </div> -->
     </div>
     <script>
         // Auto-detect environment and set import map for x-viewer packages
@@ -132,6 +143,7 @@
         })();
     </script>
     <script type="module">
+        import { mountUploadState } from "./upload-state.js";
         import {
             Viewer2d,
             ViewerEvent,
@@ -255,11 +267,8 @@
                 createPdfPageDropdown(pageCount, pdfLoaderPlugin);
             }
         };
-        modelUploader.onError = (event) => {
-            if (event && event.fileName) {
-                alert(`Failed to load ${event.fileName}\n\r${event.error}`);
-            }
-        };
+
+        mountUploadState(modelUploader, { kind: "2D drawing", sample: "./dxf_0.html", formats: "DWG, DXF and PDF" });
         document.getElementById("uploadModelFile").onclick = function () {
             modelUploader.openFileBrowserToUpload();
         };
@@ -408,19 +417,28 @@
 
         // For pdf page
         function createPdfPageDropdown(pageCount, pdfLoaderPlugin) {
+            const existing = document.getElementById("pdfPageBar");
+            if (existing) existing.remove();
             const div = document.createElement("div");
-            div.style.cssText = "position: absolute; right: 5%; top: 15%; color: #eee; font-size: 20px;";
-            let htmlStr = `<label>Select pdf page:</label>
-                            <select id="selectPage">`;
+            div.id = "pdfPageBar";
+            div.className = "pdf-page-bar tg-panel";
+            const label = document.createElement("label");
+            label.htmlFor = "selectPage";
+            label.textContent = "PDF page:";
+            const select = document.createElement("select");
+            select.id = "selectPage";
+            select.className = "tg-select";
             for (let i = 0; i < pageCount; i++) {
-                htmlStr += `<option value="${i + 1}">${i + 1}</option>`;
+                const option = document.createElement("option");
+                option.value = String(i + 1);
+                option.textContent = String(i + 1);
+                select.appendChild(option);
             }
-            htmlStr += '</select>';
-            div.innerHTML = htmlStr;
-            document.body.appendChild(div);
-            document.getElementById("selectPage").addEventListener("change", (e) => {
+            select.addEventListener("change", (e) => {
                 pdfLoaderPlugin.loadPage(Number(e.target.value));
-            })
+            });
+            div.append(label, select);
+            document.getElementById("app").appendChild(div);
         }
     </script>
 </body>

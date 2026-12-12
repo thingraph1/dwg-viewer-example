@@ -1,41 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="./favicon.ico" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090c14" />
+    <title>x-viewer – Web Component</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="./layout.css" />
+    <link rel="stylesheet" href="./global.css" />
+    <script src="./libs/pdf/pdf.min.js"></script>
+    <script type="module" src="./site-chrome.js"></script>
     <style>
-        body {
-            margin: 0;
-            font: 14px system-ui, sans-serif;
+        .element-controls {
+            flex: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            padding: 8px 14px;
+            background: var(--color-bg-raised);
+            border-bottom: 1px solid var(--color-border);
         }
 
-        header {
-            display: flex;
-            gap: 8px;
+        .element-controls__field {
+            display: inline-flex;
             align-items: center;
-            padding: 8px 12px;
-            border-bottom: 1px solid #ddd;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+
+        .element-controls__status {
+            margin-left: auto;
+            font-size: 12.5px;
+            color: var(--color-text-secondary);
         }
 
         x-viewer {
-            height: calc(100vh - 49px);
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+            background: #0d111b;
         }
     </style>
 </head>
 
-<body>
-    <header>
-        <label>File
-            <select id="file">
+<body class="demo-shell" data-demo-title="Web Component (<x-viewer>)" data-demo-doc="https://docs.thingraph.site/guide/web-component" data-demo-source="element.html">
+    <div class="element-controls">
+        <label class="element-controls__field">
+            <span>File</span>
+            <select id="file" class="tg-select">
                 <option value="./models/dxf/dxf_0.dxf">DXF</option>
                 <option value="./models/dwg/dwg_1.dwg">DWG</option>
-                <option value="./models/pdf/Inventor-203-054.pdf">PDF</option>
+                <option value="./models/pdf/A101-Site Plan.pdf">PDF</option>
             </select>
         </label>
-        <label>or open a local file <input id="local" type="file" accept=".dwg,.dxf,.pdf,.glb,.gltf,.obj,.stl" /></label>
-        <span id="status"></span>
-    </header>
+        <div class="tg-upload">
+            <input id="local" type="file" accept=".dwg,.dxf,.pdf,.glb,.gltf,.obj,.stl" />
+            <label for="local" class="tg-btn tg-btn--sm">
+                <svg class="tg-icon" aria-hidden="true"><use href="./images/icons.svg#tabler-folder-open"></use></svg>
+                <span>Open local file</span>
+            </label>
+        </div>
+        <button id="themeToggle" type="button" class="tg-btn tg-btn--sm" title="Toggle viewer chrome theme">
+            <svg class="tg-icon" aria-hidden="true"><use href="./images/icons.svg#tabler-sun"></use></svg>
+            <span>Light UI</span>
+        </button>
+        <span id="status" class="element-controls__status"></span>
+    </div>
 
     <!-- One tag: the 2D or 3D viewer, toolbar, measurement and markup tools are created from the file type -->
     <x-viewer
@@ -93,6 +129,20 @@
                 // blob URLs have no file extension, so tell the viewer the format
                 viewer.format = file.name.split(".").pop().toLowerCase();
                 viewer.src = URL.createObjectURL(file);
+            }
+        });
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", () => {
+            const next = viewer.theme === "light" ? "dark" : "light";
+            viewer.theme = next;
+            const iconUse = themeToggle.querySelector("use");
+            const label = themeToggle.querySelector("span");
+            if (next === "light") {
+                iconUse?.setAttribute("href", "./images/icons.svg#tabler-moon");
+                label.textContent = "Dark UI";
+            } else {
+                iconUse?.setAttribute("href", "./images/icons.svg#tabler-sun");
+                label.textContent = "Light UI";
             }
         });
     </script>

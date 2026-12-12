@@ -1,639 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090c14" />
-    <title>x-viewer Live Demos – DWG, DXF and PDF Viewer | Thingraph</title>
-    <meta
-        name="description"
-        content="Interactive browser demos for the x-viewer WebGL SDK: view DWG, DXF, and PDF drawings locally with layers, layouts, measurement, markups, and the <x-viewer> Web Component."
-    />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://dwg.thingraph.site/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Thingraph" />
-    <meta property="og:title" content="x-viewer Live Demos – DWG, DXF and PDF Viewer" />
-    <meta
-        property="og:description"
-        content="Interactive browser demos for DWG, DXF, PDF viewing, Web Component integration, and CAD JSON inspection."
-    />
-    <meta property="og:url" content="https://dwg.thingraph.site/" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="./favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <style>
-        :root {
-            --bg: #090c14;
-            --bg-raised: #10141f;
-            --bg-card: #131826;
-            --line: #232a3b;
-            --line-strong: #323b52;
-            --text: #e8ebf3;
-            --text-muted: #9aa3b8;
-            --text-faint: #6b7489;
-            --brand: #7c8cff;
-            --brand-strong: #5b6cff;
-            --brand-2: #d39cf5;
-            --ok: #5ee0a7;
-            --radius: 14px;
-            --radius-sm: 9px;
-            --max: 1180px;
-            --gutter: clamp(16px, 4vw, 32px);
-            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-                "PingFang SC", "Microsoft YaHei", sans-serif;
-            color-scheme: dark;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090c14">
+  <title>x-viewer – Online DWG / DXF / 3D Model Viewer Examples</title>
+  <meta name="description" content="x-viewer is a WebGL SDK for viewing, measuring, marking up and comparing DWG, DXF, PDF, glTF, OBJ, FBX, STL, IFC and STEP files in the browser. Explore live demos of 2D CAD and 3D model viewers built with Three.js.">
+  <meta name="keywords" content="DWG viewer, DXF viewer, 3D model viewer, CAD viewer, glTF viewer, IFC viewer, STL viewer, PDF viewer, Three.js, WebGL, JavaScript, x-viewer">
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="x-viewer – DWG / DXF / 3D Model Viewer">
+  <meta property="og:description" content="Browser-native WebGL SDK for viewing DWG, DXF, glTF, OBJ, FBX, IFC and PDF files in the browser. Live demos included.">
+  <meta property="og:url" content="https://dwg.thingraph.site/">
+  <link rel="canonical" href="https://dwg.thingraph.site/">
 
-        html {
-            scroll-behavior: smooth;
-        }
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="x-viewer – DWG / DXF / 3D Model Viewer">
+  <meta name="twitter:description" content="Browser-native WebGL SDK for viewing DWG, DXF, glTF, OBJ, FBX, IFC and PDF files in the browser.">
 
-        body {
-            margin: 0;
-            background:
-                radial-gradient(960px 440px at 50% -120px, rgba(91, 108, 255, 0.2), transparent 70%),
-                radial-gradient(640px 360px at 85% 40px, rgba(211, 156, 245, 0.11), transparent 70%),
-                var(--bg);
-            color: var(--text);
-            font: 16px/1.6 var(--font);
-            -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-        }
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./main.css?v=1.1.0">
+  <link rel="stylesheet" href="./components.css?v=1.1.0">
+  <link rel="stylesheet" href="./layout.css?v=1.1.0">
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--brand);
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        .wrap {
-            width: 100%;
-            max-width: var(--max);
-            margin: 0 auto;
-            padding: 0 var(--gutter);
-        }
-
-        /* Header */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: rgba(9, 12, 20, 0.82);
-            backdrop-filter: saturate(150%) blur(12px);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            height: 64px;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo img {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-        }
-
-        .logo svg {
-            height: 16px;
-            width: auto;
-            fill: var(--text);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: var(--text);
-        }
-
-        .nav-end {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            font-size: 0.92rem;
-            border: 1px solid transparent;
-            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .btn-primary {
-            background: var(--brand-strong);
-            color: #ffffff;
-        }
-
-        .btn-primary:hover {
-            background: var(--brand);
-        }
-
-        .btn-ghost {
-            background: var(--bg-card);
-            border-color: var(--line);
-            color: var(--text);
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--line-strong);
-            background: #1a2134;
-        }
-
-        .btn-sm {
-            padding: 7px 13px;
-            font-size: 0.85rem;
-        }
-
-        /* Hero */
-        .hero {
-            padding: 64px 0 36px;
-            text-align: center;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 14px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: var(--bg-raised);
-            color: var(--text-muted);
-            font-size: 0.82rem;
-            font-weight: 500;
-            margin-bottom: 18px;
-        }
-
-        .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--ok);
-        }
-
-        .hero h1 {
-            margin: 0 0 14px;
-            font-size: clamp(2rem, 4.5vw, 3.1rem);
-            font-weight: 750;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-        }
-
-        .grad {
-            background: linear-gradient(120deg, var(--brand) 15%, var(--brand-2) 85%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .lede {
-            margin: 0 auto;
-            max-width: 660px;
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
-
-        .hero-cta {
-            margin-top: 26px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        /* Sections */
-        section.block {
-            padding: 36px 0;
-        }
-
-        .section-head {
-            margin-bottom: 22px;
-        }
-
-        .kicker {
-            font-size: 0.78rem;
-            font-weight: 650;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--brand);
-            margin-bottom: 6px;
-        }
-
-        .section-head h2 {
-            margin: 0 0 6px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .section-head p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Demo cards */
-        .grid-demos {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 18px;
-        }
-
-        .demo-card {
-            display: flex;
-            flex-direction: column;
-            background: var(--bg-card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        .demo-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--line-strong);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-        }
-
-        .demo-thumb {
-            height: 152px;
-            background-color: #0d111b;
-            background-position: center;
-            background-size: cover;
-            background-repeat: no-repeat;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .demo-thumb--icon {
-            background-size: 72px 72px;
-        }
-
-        .demo-body {
-            padding: 16px 18px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-        }
-
-        .tag {
-            align-self: flex-start;
-            font-size: 0.72rem;
-            font-weight: 600;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: rgba(124, 140, 255, 0.14);
-            color: var(--brand);
-            border: 1px solid rgba(124, 140, 255, 0.25);
-        }
-
-        .demo-body h3 {
-            margin: 4px 0 0;
-            font-size: 1rem;
-            font-weight: 650;
-            color: var(--text);
-        }
-
-        .demo-body p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.86rem;
-            line-height: 1.5;
-        }
-
-        /* Products & Integrations */
-        .divider {
-            border-top: 1px solid var(--line);
-        }
-
-        .grid-apps {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 14px;
-        }
-
-        .app-card {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 16px 18px;
-            background: var(--bg-card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            transition: transform 0.18s ease, border-color 0.18s ease;
-        }
-
-        .app-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--line-strong);
-        }
-
-        .app-card strong {
-            font-size: 0.95rem;
-            color: var(--text);
-        }
-
-        .app-card span {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        .app-card em {
-            margin-top: 4px;
-            font-style: normal;
-            font-size: 0.78rem;
-            color: var(--brand);
-        }
-
-        /* Footer */
-        .site-footer {
-            margin-top: 40px;
-            background: var(--bg-raised);
-            border-top: 1px solid var(--line);
-            padding: 28px 0;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        .foot-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .foot-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .foot-links a:hover {
-            color: var(--text);
-        }
-
-        @media (max-width: 920px) {
-            .nav-links {
-                display: none;
-            }
-        }
-    </style>
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": "x-viewer DWG/DXF/PDF Live Demos",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "url": "https://dwg.thingraph.site/element.html" },
-                { "@type": "ListItem", "position": 2, "url": "https://dwg.thingraph.site/upload_dxf.html" },
-                { "@type": "ListItem", "position": 3, "url": "https://dwg.thingraph.site/dwg_json_viewer.html" },
-                { "@type": "ListItem", "position": 4, "url": "https://dwg.thingraph.site/dwg_0.html" },
-                { "@type": "ListItem", "position": 5, "url": "https://dwg.thingraph.site/dwg_1.html" },
-                { "@type": "ListItem", "position": 6, "url": "https://dwg.thingraph.site/dwg_2.html" },
-                { "@type": "ListItem", "position": 7, "url": "https://dwg.thingraph.site/dxf_0.html" },
-                { "@type": "ListItem", "position": 8, "url": "https://dwg.thingraph.site/dxf_1.html" },
-                { "@type": "ListItem", "position": 9, "url": "https://dwg.thingraph.site/dxf_2.html" },
-                { "@type": "ListItem", "position": 10, "url": "https://dwg.thingraph.site/pdf_1.html" }
-            ]
-        }
-    </script>
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "x-viewer",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Browser-native WebGL SDK for viewing DWG, DXF, PDF, glTF, OBJ, FBX, STL, IFC and STEP files in the browser using Three.js and WebGL.",
+    "url": "https://github.com/thingraph1/dwg-viewer-example",
+    "codeRepository": "https://github.com/thingraph1/dwg-viewer-example",
+    "programmingLanguage": ["JavaScript", "TypeScript"],
+    "keywords": "DWG viewer, DXF viewer, 3D model viewer, CAD viewer, Three.js, WebGL"
+  }
+  </script>
 </head>
-<body>
-    <header class="site-header">
-        <nav class="wrap nav">
-            <a class="logo" href="https://www.thingraph.site/" title="Thingraph Home">
-                <img src="./images/mark.png" alt="" width="28" height="28" />
-                <svg viewBox="0 0 515.78 47.21"><use href="./images/wordmark.svg#wordmark" /></svg>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#tools">Tools</a></li>
-                <li><a href="#samples">Sample Drawings</a></li>
-                <li><a href="#apps">Apps &amp; Plugins</a></li>
-                <li><a href="https://www.thingraph.site/">Main Website</a></li>
-            </ul>
-            <div class="nav-end">
-                <a class="btn btn-ghost btn-sm" href="https://www.npmjs.com/package/@x-viewer/core" target="_blank" rel="noopener">npm</a>
-                <a class="btn btn-primary btn-sm" href="https://github.com/thingraph1/dwg-viewer-example" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="wrap">
-                <span class="eyebrow"><span class="dot"></span>x-viewer SDK · WebGL · Three.js</span>
-                <h1>DWG, DXF &amp; PDF <span class="grad">Live Demos</span></h1>
-                <p class="lede">
-                    Interactive examples built with <code>@x-viewer/core</code>, <code>@x-viewer/plugins</code>,
-                    <code>@x-viewer/dwg</code> and <code>@x-viewer/element</code>. Open your local drawings or test
-                    sample files — everything runs locally in your browser.
-                </p>
-                <div class="hero-cta">
-                    <a class="btn btn-primary" href="./upload_dxf.html">Open Local Drawing</a>
-                    <a class="btn btn-ghost" href="./element.html">Try &lt;x-viewer&gt; Component</a>
-                    <a class="btn btn-ghost" href="https://github.com/thingraph1/dwg-viewer-example" target="_blank" rel="noopener">Source on GitHub</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="tools" class="block">
-            <div class="wrap">
-                <div class="section-head">
-                    <div class="kicker">Interactive Tools</div>
-                    <h2>Start with your own files or a single HTML tag</h2>
-                    <p>Upload local DWG, DXF, or PDF files, inspect parsed CAD JSON, or embed the Web Component.</p>
-                </div>
-                <div class="grid-demos" id="tools-grid"></div>
-            </div>
-        </section>
-
-        <section id="samples" class="block divider">
-            <div class="wrap">
-                <div class="section-head">
-                    <div class="kicker">Sample Drawings</div>
-                    <h2>DWG, DXF and PDF rendering examples</h2>
-                    <p>Explore layers, layouts, SHX/TrueType fonts, hatches, measurement, and markups.</p>
-                </div>
-                <div class="grid-demos" id="samples-grid"></div>
-            </div>
-        </section>
-
-        <section id="apps" class="block divider">
-            <div class="wrap">
-                <div class="section-head">
-                    <div class="kicker">Thingraph Ecosystem</div>
-                    <h2>Ready-to-use viewers and extensions</h2>
-                    <p>Free viewers built on the same x-viewer engine for web, Google Drive, VS Code, and Confluence.</p>
-                </div>
-                <div class="grid-apps">
-                    <a class="app-card" href="https://cad.thingraph.site/cad-viewer" target="_blank" rel="noopener">
-                        <strong>CAD Viewer (Web · 3D)</strong>
-                        <span>View 3D CAD models (glTF, GLB, OBJ, FBX, STL, IFC, STEP, IGES) in the browser.</span>
-                        <em>cad.thingraph.site/cad-viewer</em>
-                    </a>
-                    <a class="app-card" href="https://drive.thingraph.site/" target="_blank" rel="noopener">
-                        <strong>DWG Viewer (Web &amp; Google Drive · 2D)</strong>
-                        <span>Open 2D DWG and DXF files locally or directly from Google Drive without downloading.</span>
-                        <em>drive.thingraph.site</em>
-                    </a>
-                    <a class="app-card" href="https://marketplace.visualstudio.com/items?itemName=thingraph.dwg-viewer" target="_blank" rel="noopener">
-                        <strong>VS Code: DWG Viewer (2D)</strong>
-                        <span>Preview .dwg and .dxf drawings right inside VS Code, Cursor and Windsurf.</span>
-                        <em>VS Code Marketplace</em>
-                    </a>
-                    <a class="app-card" href="https://marketplace.visualstudio.com/items?itemName=thingraph.cad-viewer" target="_blank" rel="noopener">
-                        <strong>VS Code: CAD Viewer (3D)</strong>
-                        <span>View 3D CAD models (glTF, IFC, STEP, IGES, OBJ, FBX, STL) in an editor tab.</span>
-                        <em>VS Code Marketplace</em>
-                    </a>
-                    <a class="app-card" href="https://open-vsx.org/namespace/thingraph" target="_blank" rel="noopener">
-                        <strong>Open VSX Extensions</strong>
-                        <span>Install Thingraph DWG Viewer (2D) and CAD Viewer (3D) in Cursor, VSCodium and Windsurf.</span>
-                        <em>open-vsx.org</em>
-                    </a>
-                    <a class="app-card" href="https://marketplace.atlassian.com/apps/2890472615" target="_blank" rel="noopener">
-                        <strong>Confluence: DWG Viewer (2D)</strong>
-                        <span>Embed and view DWG/DXF attachments directly inside Confluence pages.</span>
-                        <em>Atlassian Marketplace</em>
-                    </a>
-                    <a class="app-card" href="https://marketplace.atlassian.com/apps/2639007334" target="_blank" rel="noopener">
-                        <strong>Confluence: CAD Viewer (3D)</strong>
-                        <span>Interactive 3D CAD model viewing inside Confluence workspaces.</span>
-                        <em>Atlassian Marketplace</em>
-                    </a>
-                    <a class="app-card" href="https://www.thingraph.site/#contact" target="_blank" rel="noopener">
-                        <strong>Commercial Licensing</strong>
-                        <span>Commercial DWG parsing (MLightCAD) &amp; drawing comparison early access.</span>
-                        <em>thingraph@outlook.com</em>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap foot-row">
-            <span>© 2024–2030 Thingraph · AutoCAD and DWG are trademarks of Autodesk, Inc.</span>
-            <div class="foot-links">
-                <a href="https://www.thingraph.site/">Website</a>
-                <a href="https://github.com/thingraph1/dwg-viewer-example">GitHub</a>
-                <a href="https://github.com/thingraph1/dwg-viewer-example/issues/new/choose">Report Issue</a>
-                <a href="mailto:thingraph@outlook.com">thingraph@outlook.com</a>
-            </div>
+<body class="demo-index">
+  <header class="demo-header">
+    <div class="container">
+      <div class="demo-header__content">
+        <a href="https://www.thingraph.site/" class="demo-header__brand">
+          <img src="./images/mark.png" alt="" class="demo-header__logo" width="28" height="28">
+          <h1 class="demo-header__title">x-viewer</h1>
+          <span class="demo-header__tag">SDK examples</span>
+        </a>
+        <div class="demo-header__links">
+          <a href="https://docs.thingraph.site/" class="demo-header__link">Docs</a>
+          <a href="https://docs.thingraph.site/api/index.html" class="demo-header__link">API</a>
+          <a href="./licensing.html" class="demo-header__link">Licensing</a>
+          <a href="https://www.thingraph.site/" class="demo-header__link">Website</a>
+          <a href="https://www.npmjs.com/package/@x-viewer/core" class="demo-header__link">npm</a>
+          <a href="https://github.com/thingraph1/dwg-viewer-example" class="demo-header__link">GitHub</a>
         </div>
-    </footer>
+      </div>
+    </div>
+  </header>
 
-    <script type="module">
-        const tools = [
-            {
-                name: "Web Component (<x-viewer>)",
-                tag: "Component",
-                desc: "Drop-in custom HTML element for DWG, DXF, and PDF with toolbar, measurement, and markups.",
-                thumbnail: "./images/dxf_0.png",
-                link: "./element.html",
-            },
-            {
-                name: "Upload Local CAD File",
-                tag: "Upload",
-                desc: "Open local DWG, DXF, or PDF files directly in your browser — nothing leaves your device.",
-                thumbnail: "./images/upload.svg",
-                iconThumb: true,
-                link: "./upload_dxf.html",
-            },
-            {
-                name: "Database JSON Viewer",
-                tag: "Inspector",
-                desc: "Inspect the parsed DWG/DXF entity tree, tables, blocks, and layers as interactive JSON.",
-                thumbnail: "./images/db_json_viewer.svg",
-                iconThumb: true,
-                link: "./dwg_json_viewer.html",
-            },
-        ];
+  <main>
+    <section class="demo-hero">
+      <div class="container">
+        <span class="demo-hero__eyebrow"><span class="demo-hero__dot"></span>DWG · DXF · PDF · glTF · IFC · STEP</span>
+        <h2 class="demo-hero__title">x-viewer <span class="demo-hero__grad">Live Examples</span></h2>
+        <p class="demo-hero__description">
+          Explore 2D drawings and 3D models with the x-viewer SDK. Open a local file, try a sample, or build a viewer into your app. Files are processed on your device.
+        </p>
+        <div class="demo-start-grid">
+          <a class="demo-start card" href="./dwg_viewer.html"><img src="./images/previews/plan-2d-detail.webp" alt="2D floor plan rendered by x-viewer" width="1200" height="751"><strong>Open a 2D drawing</strong><span>DWG, DXF and PDF · local files and samples</span></a>
+          <a class="demo-start card" href="https://cad.thingraph.site/cad-viewer"><img src="./images/previews/bim-school.webp" alt="3D building rendered by x-viewer" width="1200" height="750"><strong>Explore a 3D model</strong><span>glTF, IFC, STEP and more</span></a>
+          <a class="demo-start card" href="https://docs.thingraph.site/guide/getting-started"><div class="demo-start__code">&lt;x-viewer<br> src="plan.dxf"&gt;<br>&lt;/x-viewer&gt;</div><strong>Build with the SDK</strong><span>Web Component, React or the core API</span></a>
+        </div>
+      </div>
+    </section>
 
-        const samples = [
-            { name: "DWG Example 0", tag: "DWG", desc: "Architectural plan with hotpoints, layers, and layouts.", thumbnail: "./images/dxf_0.png", link: "./dwg_0.html" },
-            { name: "DWG Example 1", tag: "DWG", desc: "2D CAD drawing rendered via @x-viewer/dwg Web Worker.", thumbnail: "./images/dxf_1.png", link: "./dwg_1.html" },
-            { name: "DWG Example 2", tag: "DWG", desc: "Larger multi-layer DWG sheet with hatches and dimensions.", thumbnail: "./images/dxf_2.png", link: "./dwg_2.html" },
-            { name: "DXF Example 0", tag: "DXF", desc: "Sample DXF drawing with measurement and markup tools.", thumbnail: "./images/dxf_0.png", link: "./dxf_0.html" },
-            { name: "DXF Example 1", tag: "DXF", desc: "DXF plan with SHX & TrueType font rendering.", thumbnail: "./images/dxf_1.png", link: "./dxf_1.html" },
-            { name: "DXF Example 2", tag: "DXF", desc: "Large DXF drawing demonstrating WebGL batching performance.", thumbnail: "./images/dxf_2.png", link: "./dxf_2.html" },
-            { name: "PDF Example 1", tag: "PDF", desc: "Vector engineering PDF rendered in the 2D CAD viewer.", thumbnail: "./images/pdf_1.png", link: "./pdf_1.html" },
-        ];
+    <section class="demo-examples">
+      <div class="container">
+        <div class="demo-browser"><h2>All examples</h2><label class="demo-search">Find an example<input id="example-search" class="tg-input" type="search" placeholder="Search formats, tools or examples"></label></div>
+        <div id="example-filters" class="demo-filters" role="group" title="Filter examples"></div>
+        <p id="example-count" class="demo-results" role="status"></p>
+        <div id="example-sections"></div>
+        <p id="example-empty" hidden>No matching examples. Try a different search or select All.</p>
+        <noscript>Browse the <a href="./dwg_viewer.html">2D viewer</a>, <a href="https://cad.thingraph.site/cad-viewer">3D viewer</a> or <a href="https://docs.thingraph.site/guide/getting-started">getting started guide</a>.</noscript>
+      </div>
+    </section>
+  </main>
 
-        function renderCards(containerId, items) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            for (const item of items) {
-                const a = document.createElement("a");
-                a.className = "demo-card";
-                a.href = item.link;
+  <footer class="demo-footer">
+    <div class="container">
+      <p>&copy; 2024–2030 <a href="https://www.thingraph.site/">Thingraph</a> · Browser-based DWG/DXF/3D viewer SDK · <a href="https://docs.thingraph.site/">Docs</a> · <a href="./licensing.html">Licensing</a> · <a href="https://github.com/thingraph1/dwg-viewer-example">GitHub</a></p>
+    </div>
+  </footer>
 
-                const thumb = document.createElement("div");
-                thumb.className = item.iconThumb ? "demo-thumb demo-thumb--icon" : "demo-thumb";
-                thumb.style.backgroundImage = `url('${item.thumbnail}')`;
-
-                const body = document.createElement("div");
-                body.className = "demo-body";
-
-                const tag = document.createElement("span");
-                tag.className = "tag";
-                tag.textContent = item.tag;
-
-                const h3 = document.createElement("h3");
-                h3.textContent = item.name;
-
-                const p = document.createElement("p");
-                p.textContent = item.desc;
-
-                body.append(tag, h3, p);
-                a.append(thumb, body);
-                container.appendChild(a);
-            }
-        }
-
-        renderCards("tools-grid", tools);
-        renderCards("samples-grid", samples);
-    </script>
+  <script type="module" src="./examples.js"></script>
 </body>
 </html>

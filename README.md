@@ -1,6 +1,6 @@
 # dwg-viewer-example
 
-Live examples showing how to view **2D DWG, DXF, and PDF drawings** in the browser with the **x-viewer** WebGL / Three.js SDK.
+Live examples showing how to view **2D DWG, DXF and PDF drawings** in the browser with the **x-viewer** WebGL / Three.js SDK.
 
 **Try it:** [online viewer](https://cad.thingraph.site/) ·
 [live SDK demos](https://dwg.thingraph.site/) ·
@@ -142,3 +142,9 @@ For details on Thingraph's commercial DWG parsing license (powered by MLightCAD 
 - **Drawing can't be public, or commercial license?** [thingraph@outlook.com](mailto:thingraph@outlook.com)
 - **Security issue?** [Report it privately](https://github.com/thingraph1/dwg-viewer-example/security/advisories/new)
 - **Website:** [www.thingraph.site](https://www.thingraph.site/)
+
+## Documentation and product scope
+
+[Getting started](https://docs.thingraph.site/guide/getting-started) · [Format and product matrix](https://docs.thingraph.site/guide/formats) · [PDF setup](https://docs.thingraph.site/guide/pdf).
+
+DWG Viewer opens 2D DWG/DXF drawings; CAD Viewer inspects 3D models; CAD Editor edits 3D scenes in the web app. PDF is available in these SDK examples. Drawing comparison is in commercial private preview and is not included in the public demos. Files are processed on your device; opening local files does not upload them to Thingraph servers.

@@ -1,90 +1,86 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="
-        width=device-width,
-        initial-scale=1.0,
-        minimum-scale=1.0,
-        maximum-scale=1.0,
-        user-scalable=no">
-    <link rel="icon" href="./favicon.ico">
-    <link rel="stylesheet" type="text/css" href="./global.css">
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#090c14" />
+    <title>x-viewer – DXF · annotations and overlays</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="./layout.css" />
+    <link rel="stylesheet" href="./global.css" />
+    <script type="module" src="./site-chrome.js"></script>
     <style>
-        #app {
-            width: 100%;
-            height: 100%;
-            background-color: silver;
-        }
-
         #myCanvas {
             position: absolute;
-            width: 90%;
-            height: 90%;
-            left: 7.5%;
-            top: 7.5%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
         }
 
         .hotpoint {
-            opacity: 0.8;
+            opacity: 0.92;
             top: 0px;
             left: 0px;
         }
 
-        .hotpoint-dot:hover {
-            box-shadow: 0px 0px 12px rgba(0, 255, 255, 0.75);
-            border: 1px solid rgba(127, 255, 255, 0.75);
+        .hotpoint-dot {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+            background-color: var(--color-primary);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.35);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
         }
 
-        .hotpoint-dot {
-            width: 15px;
-            height: 15px;
-            opacity: 0.8;
-            cursor: pointer;
-            top: 10px;
-            left: 10px;
-            background-color: yellow;
-            border-width: 3px;
-            border-style: dotted;
-            border-color: red;
-            border-radius: 50%;
+        .hotpoint-dot:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 0 5px rgba(124, 140, 255, 0.5);
         }
 
         .hotpoint-panel {
-            min-width: 150px;
-            min-height: 30px;
-            opacity: 0.8;
+            min-width: 168px;
             position: absolute;
-            top: 10px;
-            left: 10px;
-            background-color: white;
-            border-radius: 0px;
-            border: 1px solid rgba(127, 255, 255, 0.25);
-            box-shadow: 0px 0px 3px rgba(0, 255, 255, 0.5);
-            vertical-align: middle;
+            top: 12px;
+            left: 12px;
+            background: rgba(19, 24, 38, 0.94);
+            backdrop-filter: blur(8px);
+            color: var(--color-text-primary);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border-strong);
+            box-shadow: var(--shadow-md);
             font-size: 12px;
+            overflow: hidden;
         }
 
         .hotpoint-panel:hover {
-            opacity: 1;
-            box-shadow: 0px 0px 12px rgba(0, 255, 255, 0.75);
-            border: 1px solid rgba(127, 255, 255, 0.75);
+            border-color: var(--color-primary);
         }
 
         .hotpoint-close {
-            color: black;
-            font-size: 14px;
-            font-family: monospace;
-            background-color: lightskyblue;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: var(--color-bg-raised);
+            border-bottom: 1px solid var(--color-border);
             text-align: right;
-            padding-right: 3px;
+            padding: 2px 6px;
             cursor: pointer;
         }
 
+        .hotpoint-close:hover {
+            color: var(--color-text-primary);
+        }
+
         .hotpoint-body {
-            padding: 3px;
-            min-height: 40px;
+            padding: 6px 8px;
+            min-height: 36px;
+            color: var(--color-text-secondary);
         }
 
         .hide {
@@ -93,8 +89,8 @@
     </style>
 </head>
 
-<body>
-    <div id="app">
+<body class="demo-shell" data-demo-title="DXF · annotations and overlays" data-demo-doc="https://docs.thingraph.site/guide/getting-started" data-demo-source="dxf_0.html">
+    <div id="app" class="demo-viewport">
         <div id="myCanvas"></div>
     </div>
     <script>

@@ -1,72 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="./favicon.ico" />
-    <title>Dwg Database JSON Viewer</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090c14" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./components.css" />
+    <link rel="stylesheet" href="./layout.css" />
+    <link rel="stylesheet" href="./global.css" />
+    <script type="module" src="./site-chrome.js"></script>
+    <title>x-viewer – DWG / DXF Database JSON Viewer</title>
     <style>
-        #fileInfo1:empty, #fileInfo2:empty {
-            height: 10px;
+        .json-main {
+            padding: 20px 24px 32px;
         }
-      
-        #fileInfo1, #fileInfo2 {
-            margin-top: 10px;
+
+        .json-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 16px;
+        }
+
+        #fileInfo1:empty,
+        #fileInfo2:empty {
+            height: 8px;
+        }
+
+        #fileInfo1,
+        #fileInfo2 {
+            margin-top: 8px;
             margin-bottom: 10px;
+            font-size: 12px;
+            color: var(--color-text-secondary);
         }
+
+        .json-file-name {
+            margin-left: 8px;
+            font-size: 12.5px;
+            color: var(--color-text-secondary);
+        }
+
         .table {
             width: 100%;
             table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 12px 6px;
         }
+
         .table td {
             vertical-align: top;
         }
-        .btn {
-            display: inline-block;
-            padding: 8px 12px;
-            background-color: #4CAF50;
-            color: white;
-            border-radius: 4px;
-            cursor: pointer;
+
+        .json-col-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            padding: 4px 0;
         }
-        .btn.disabled {
-            opacity: 0.5;
-            cursor: default;
-            pointer-events: none;
+
+        .json-ref {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--color-text-tertiary);
         }
     </style>
 </head>
-<body>
-    <h1>Dwg/dxf Database JSON Viewer</h1>
-    <table class="table">
-        <tr>
-            <td>
-                <label for="fileInput" class="btn disabled">Choose Dwg File</label>
-                <input type="file" id="fileInput" accept=".dwg" style="display: none;" disabled />
-                <span id="fileName1">No File Chosen</span>
-                <div id="fileInfo1"></div>
-            </td>
-            <td></td>
-            <td>
-                <label for="fileInput2" class="btn disabled">Choose Dxf File</label>
-                <input type="file" id="fileInput2" accept=".dxf" style="display: none;" disabled />
-                <span id="fileName2">No File Chosen</span>
-                <div id="fileInfo2"></div>
-            </td>
-        </tr>
-        <tr>
-            <td>Database from libredwg-web <span id="libredwgVersion"></span></td>
-            <td>Database in x-viewer parsed by libredwg-web</td>
-            <td>Database in x-viewer parsed by x-viewer/core <span id="coreVersion"></span></td>
-        </tr>
-        <tr>
-            <td><div id="jsonEditor1"></div></td>
-            <td><div id="jsonEditor2"></div></td>
-            <td><div id="jsonEditor3"></div></td>
-        </tr>
-    </table>
-    <br>
-    <div><a href="https://mlightcad.com/libredwg-web/1_dwg_json_viewer.html" style="color: #aaa; font-size: 8px;">mlightcad dwg json viewer</a></div>
+<body class="demo-shell demo-shell--scroll" data-demo-title="DWG / DXF JSON Viewer" data-demo-doc="https://docs.thingraph.site/guide/dwg" data-demo-source="dwg_json_viewer.html">
+    <main class="json-main">
+        <h1 class="json-title">DWG / DXF Database JSON Viewer</h1>
+        <table class="table">
+            <tr>
+                <td>
+                    <label for="fileInput" class="tg-btn tg-btn--primary disabled">
+                        <svg class="tg-icon" aria-hidden="true"><use href="./images/icons.svg#tabler-upload"></use></svg>
+                        <span>Choose DWG File</span>
+                    </label>
+                    <input type="file" id="fileInput" accept=".dwg" style="display: none;" disabled />
+                    <span id="fileName1" class="json-file-name">No File Chosen</span>
+                    <div id="fileInfo1"></div>
+                </td>
+                <td></td>
+                <td>
+                    <label for="fileInput2" class="tg-btn tg-btn--primary disabled">
+                        <svg class="tg-icon" aria-hidden="true"><use href="./images/icons.svg#tabler-upload"></use></svg>
+                        <span>Choose DXF File</span>
+                    </label>
+                    <input type="file" id="fileInput2" accept=".dxf" style="display: none;" disabled />
+                    <span id="fileName2" class="json-file-name">No File Chosen</span>
+                    <div id="fileInfo2"></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="json-col-label">Database from libredwg-web <span id="libredwgVersion"></span></td>
+                <td class="json-col-label">Database in x-viewer parsed by libredwg-web</td>
+                <td class="json-col-label">Database in x-viewer parsed by @x-viewer/core <span id="coreVersion"></span></td>
+            </tr>
+            <tr>
+                <td><div id="jsonEditor1"></div></td>
+                <td><div id="jsonEditor2"></div></td>
+                <td><div id="jsonEditor3"></div></td>
+            </tr>
+        </table>
+        <div class="json-ref">Reference: <a href="https://mlightcad.github.io/libredwg-web/1_dwg_json_viewer.html" target="_blank" rel="noopener noreferrer">mlightcad dwg json viewer</a></div>
+    </main>
     <!-- <script type="module" src="dist/libredwg-web.js" defer></script> -->
     <script>
         // Auto-detect environment and load resources accordingly
@@ -152,7 +190,7 @@
 
             const printFileInfo1 = (version, codepage, stats) => {
                 const infoElement = document.getElementById('fileInfo1');
-                infoElement.innerHTML = '';
+                infoElement.replaceChildren();
                 infoElement.textContent = `Version: ${version}, Code Page: ${codepage}, Unknown Entities: ${stats.unknownEntityCount}`;
             }
 
@@ -244,7 +282,7 @@
 
                         // Display info
                         const infoElement = document.getElementById('fileInfo2');
-                        infoElement.innerHTML = '';
+                        infoElement.replaceChildren();
                         const version = result.header["$ACADVER"] || "Unknown";
                         const codepage = result.header["$DWGCODEPAGE"] || "Unknown";
                         infoElement.textContent = `Version: ${version}, Code Page: ${codepage}`;

@@ -1,27 +1,37 @@
 @charset "utf-8";
+/* Thingraph dark base reset for demo pages — aligned with demo/main.css and www.thingraph.site */
 * {
   box-sizing: border-box;
 }
 html {
-  background-color: #fff;
-  color: #000;
+  height: 100%;
+  background-color: var(--color-bg, #090c14);
+  color: var(--color-text-primary, #e8ebf3);
   font-size: 16px;
+  color-scheme: dark;
+  overflow-x: hidden;
 }
 blockquote, body, button, dd, dl, figure, form, h1, h2, h3, h4, h5, h6, input, legend, ol, p, pre, td, textarea, th, ul, xmp {
   margin: 0;
   padding: 0;
 }
-body, button, code, input, kbd, pre, samp, select, textarea, tt, xmp {
+body {
+  height: 100%;
+  background-color: var(--color-bg, #090c14);
+  color: var(--color-text-primary, #e8ebf3);
+  font-family: var(--font-family, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, code, input, kbd, pre, samp, select, textarea, tt, xmp {
+  font-family: inherit;
   line-height: 1.5;
 }
-big, button, h1, h2, h3, h4, h5, h6, input, select, small, textarea {
-  font-size: 100%;
-}
 h1, h2, h3, h4, h5, h6 {
-  font-family: tahoma, arial, "Hiragino Sans GB", "微软雅黑", simsun, sans-serif;
-}
-b, h1, h2, h3, h4, h5, h6, strong {
-  font-weight: 400;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--color-text-primary, #e8ebf3);
 }
 address, cite, dfn, em, i, optgroup, var {
   font-style: normal;
@@ -49,9 +59,6 @@ article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, 
 audio, canvas, video {
   display: inline-block;
 }
-blockquote:after, blockquote:before, q:after, q:before {
-  content: "\0020";
-}
 textarea {
   overflow: auto;
   resize: vertical;
@@ -67,23 +74,13 @@ button::-moz-focus-inner, input::-moz-focus-inner {
 mark {
   background-color: transparent;
 }
-a, del, ins, s, u {
+a {
+  color: var(--color-primary, #7c8cff);
   text-decoration: none;
+}
+a:hover {
+  color: #92a0ff;
 }
 sub, sup {
   vertical-align: baseline;
 }
-html {
-  height: 100%;
-  overflow-x: hidden;
-}
-body {
-  color: #333;
-  font-family: Arial, "Microsoft Yahei", "Helvetica Neue", Helvetica, sans-serif;
-  line-height: 1;
-}
-a {
-  color: #25a4bb;
-  text-decoration: none;
-}
-
