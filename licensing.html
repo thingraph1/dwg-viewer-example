@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090c14">
-  <title>x-viewer – DWG commercial licensing</title>
-  <meta name="description" content="x-viewer is commercially licensed by MLightCAD for DWG parsing via @mlightcad/dwg-converter under a custom OEM/SDK agreement.">
+  <title>x-viewer – SDK and DWG licensing</title>
+  <meta name="description" content="Check the license for x-viewer core, MIT examples, public GPL DWG support and commercial DWG integration.">
   <link rel="canonical" href="https://dwg.thingraph.site/licensing.html">
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -35,9 +35,27 @@
   <main class="legal-main">
     <div class="container legal-wrap">
       <p class="legal-kicker">Licensing</p>
+      <h2 class="legal-title">Using the SDK in your app</h2>
+      <section class="legal-card card">
+        <h3 class="legal-card__title">Before copying an example</h3>
+        <ul class="legal-list">
+          <li><strong>DXF</strong> needs no DWG package. You can embed the compiled proprietary core in commercial and closed-source products at no charge. The MIT license for the public examples and companion packages applies to their own code.</li>
+          <li><strong>Public DWG package</strong> · <code>@x-viewer/dwg</code> uses LibreDWG under GPL-3.0-or-later. Check the obligations for the components you distribute, even when copying a demo that registers DWG support.</li>
+          <li><strong>Closed-source DWG</strong> · <a href="mailto:thingraph@outlook.com">Contact Thingraph</a> to confirm the separate commercial parser and distribution terms. Installing the npm package does not grant these rights.</li>
+          <li><strong>Drawing comparison</strong> requires separate commercial or written evaluation terms, even for DXF.</li>
+        </ul>
+        <p><a href="https://docs.thingraph.site/guide/licensing">Full licensing guide</a> · <a lang="zh-CN" href="https://docs.thingraph.site/zh/guide/licensing">中文许可指南</a></p>
+        <details lang="zh-CN">
+          <summary>中文说明</summary>
+          <p>编译后的专有核心包可免费嵌入商业和闭源产品。公开示例和配套组件的 MIT 许可只适用于各自代码。DXF 无需 DWG 包。</p>
+          <p>公开包 <code>@x-viewer/dwg</code> 使用 LibreDWG（GPL-3.0-or-later）。复制注册了 DWG 支持的示例时，请核对组合与分发义务。闭源应用接入 DWG 前，请联系 Thingraph 确认独立的商业解析器和分发授权。安装公开包不会获得该授权。</p>
+          <p>图纸比对需单独的商业许可或书面评估协议，即使只比对 DXF 也一样。</p>
+        </details>
+      </section>
+
       <h2 class="legal-title">Commercial DWG parsing license</h2>
       <p class="legal-lead">
-        This page is the parties’ approved <strong>public summary</strong> for customers, integrators, and automated tools.
+        The following is the parties’ approved <strong>public summary</strong> for customers, integrators, and automated tools.
         The signed agreement controls.
       </p>
 
@@ -98,7 +116,7 @@
     <div class="container">
       <p>
         &copy; 2024–2030 <a href="https://www.thingraph.site/">Thingraph</a> ·
-        DWG parsing commercially licensed by MLightCAD ·
+        <a href="https://docs.thingraph.site/guide/licensing">SDK licenses</a> ·
         <a href="https://docs.thingraph.site/">Docs</a> ·
         <a href="./licensing.html">Licensing</a> ·
         <a href="https://github.com/thingraph1/dwg-viewer-example">GitHub</a>

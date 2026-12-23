@@ -8,6 +8,18 @@ Live examples showing how to view **2D DWG, DXF and PDF drawings** in the browse
 [VS Code: CAD Viewer](https://marketplace.visualstudio.com/items?itemName=thingraph.cad-viewer) ·
 [Google Drive](https://drive.thingraph.site/) — all built with `@x-viewer/core`.
 
+## Before using the examples / 使用示例前
+
+The example code is MIT-licensed. Each dependency has its own license. You may embed the compiled proprietary core in commercial and closed-source apps at no charge. Some demos register the public DWG loader even when showing a DXF or PDF. For DXF alone, start with the example below.
+
+示例代码采用 MIT 许可，依赖分别适用各自的许可。编译后的专有核心包可免费嵌入商业和闭源产品。部分示例即使显示 DXF 或 PDF 也会注册公开 DWG 加载器。只需 DXF 时，可直接使用下方的接入示例。
+
+The public `@x-viewer/dwg` package uses LibreDWG under **GPL-3.0-or-later**. For closed-source DWG, [contact Thingraph](mailto:thingraph@outlook.com) about a separate commercial parser and distribution terms. Installing the public package grants no commercial DWG license.
+
+公开包 `@x-viewer/dwg` 使用 LibreDWG（GPL-3.0-or-later）。闭源应用接入 DWG 前，请联系 Thingraph 确认独立的商业解析器及分发授权。安装公开包不会获得商业 DWG 授权。
+
+[Licensing](https://docs.thingraph.site/guide/licensing) · [中文许可指南](https://docs.thingraph.site/zh/guide/licensing)
+
 ## Run examples locally
 
 ```bash
@@ -24,25 +36,21 @@ Open `http://localhost:8080` in your browser.
 `three` is a peer dependency so your app and x-viewer share a single copy of Three.js.
 
 ```bash
-npm install three @x-viewer/core @x-viewer/plugins @x-viewer/dwg
+npm install three @x-viewer/core @x-viewer/plugins
 ```
 
 Or use the drop-in `<x-viewer>` Web Component or React wrapper:
 
 ```bash
-npm install three @x-viewer/element @x-viewer/dwg
+npm install three @x-viewer/core @x-viewer/plugins @x-viewer/element
 # or for React 18/19:
-npm install three @x-viewer/react @x-viewer/dwg
+npm install three @x-viewer/core @x-viewer/plugins @x-viewer/element @x-viewer/react
 ```
 
-### Quick Start – Viewer2d (DWG / DXF)
+### Quick Start – Viewer2d (DXF)
 
 ```typescript
 import { Viewer2d } from "@x-viewer/core";
-import { enableDwgSupport } from "@x-viewer/dwg";
-
-// Enable browser-side DWG parsing (loaded lazily on first DWG file)
-enableDwgSupport();
 
 const viewer = new Viewer2d({
     containerId: "myCanvas",
@@ -61,7 +69,7 @@ await viewer.loadModel(
     {
         modelId: "plan",
         name: "sample",
-        src: "/drawings/sample.dwg",
+        src: "/drawings/sample.dxf",
     },
     (event) => {
         if (event.total > 0) {
@@ -78,19 +86,21 @@ viewer.goToHomeView();
 
 ```html
 <x-viewer
-    src="./models/dwg/dwg_1.dwg"
+    src="./models/dxf/dxf_1.dxf"
     fonts="./libs/fonts/hershey-simplex.shx,./libs/fonts/LiberationSans-Regular.ttf"
     style="display: block; width: 100%; height: 600px;"
 ></x-viewer>
 
 <script type="module">
     import "@x-viewer/element";
-    import { enableDwgSupport } from "@x-viewer/dwg";
-    enableDwgSupport();
 </script>
 ```
 
 ---
+
+## Optional DWG setup
+
+For the public LibreDWG implementation under **GPL-3.0-or-later**, follow the [DWG guide](https://docs.thingraph.site/guide/dwg) and register the loader before opening a DWG. For closed-source integration, [contact Thingraph](mailto:thingraph@outlook.com) to confirm the commercial build and redistribution terms.
 
 ## Packages & Licensing
 
@@ -103,8 +113,8 @@ viewer.goToHomeView();
 | `@x-viewer/react` | React 18/19 component wrapper | MIT |
 | `@x-viewer/builder` | Parametric 3D scene utilities | MIT |
 | `@x-viewer/editor` | 2D/3D scene editor | MIT |
-| `@x-viewer/dwg` | Browser-side DWG support (Web Worker + WASM) | GPL-3.0-or-later **or** Commercial ([DWG-LICENSE.md](./DWG-LICENSE.md)) |
-| `@x-viewer/compare` | Drawing revision comparison & PDF diff report | Commercial (private preview — not yet published to npm; contact us for early access) |
+| `@x-viewer/dwg` | Browser-side DWG support (Web Worker + WASM) | Public LibreDWG implementation under GPL-3.0-or-later |
+| `@x-viewer/compare` | Drawing revision comparison & PDF diff report | Private preview. Separate commercial or written evaluation agreement, including DXF-only comparison |
 
 Example code in this repository is licensed under the [MIT License](./LICENSE).
 For details on Thingraph's commercial DWG parsing license (powered by MLightCAD `@mlightcad/dwg-converter`), see [DWG-LICENSE.md](./DWG-LICENSE.md).
