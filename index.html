@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script src="./theme-boot.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090c14">
   <title>x-viewer – Online DWG / DXF / 3D Model Viewer Examples</title>
@@ -102,5 +103,9 @@
   </footer>
 
   <script type="module" src="./examples.js"></script>
+  <script type="module">
+    import { createThemeToggle } from "./theme.js";
+    document.querySelector(".demo-header__links")?.append(createThemeToggle({ sprite: false }));
+  </script>
 </body>
 </html>

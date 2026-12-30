@@ -25,30 +25,57 @@ export function mountUploadState(uploader, { kind, sample, formats }) {
     help.textContent = 'Loading help';
     panel.append(title, description, status, open, example, help);
     viewport.appendChild(panel);
+    const overlay = viewport.querySelector('.upload-overlay');
     const previous = { start: uploader.onStart, success: uploader.onSuccess, error: uploader.onError };
     let pending = 0;
     let failed = false;
+    let lastError = '';
+    let hasOpened = false;
+    const syncIdleChrome = () => {
+        // Empty-state card owns the CTA; the top Open button appears only after a drawing is on screen.
+        if (overlay) {
+            overlay.hidden = !hasOpened;
+        }
+    };
+    syncIdleChrome();
     uploader.onStart = event => {
+        if (pending === 0) {
+            failed = false;
+            lastError = '';
+        }
         pending++;
-        failed = false;
-        panel.hidden = false;
-        status.textContent = `Opening ${event.fileName}…`;
+        // Keep the centered viewer progress display unobstructed during loading.
+        panel.hidden = true;
+        if (!failed) {
+            status.textContent = `Opening ${event.fileName}…`;
+        }
         open.disabled = true;
         previous.start?.(event);
     };
     uploader.onSuccess = event => {
         pending = Math.max(0, pending - 1);
-        panel.hidden = pending === 0 && !failed;
+        if (pending === 0) {
+            if (failed) {
+                status.textContent = lastError;
+            } else {
+                hasOpened = true;
+                status.textContent = '';
+            }
+        }
+        panel.hidden = pending > 0 || !failed;
         open.disabled = pending > 0;
+        syncIdleChrome();
         previous.success?.(event);
     };
     uploader.onError = event => {
         pending = Math.max(0, pending - 1);
         failed = true;
-        panel.hidden = false;
-        status.textContent = `Could not open ${event.fileName}. ${String(event.error || 'Check the file and runtime resources, then try again.')}`;
+        lastError = `Could not open ${event.fileName}. ${String(event.error || 'Check the file and runtime resources, then try again.')}`;
+        panel.hidden = pending > 0;
+        status.textContent = lastError;
         open.textContent = 'Choose another file';
         open.disabled = pending > 0;
+        syncIdleChrome();
         previous.error?.(event);
     };
 }

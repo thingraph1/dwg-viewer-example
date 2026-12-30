@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <script src="./theme-boot.js"></script>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport" />
     <meta name="theme-color" content="#090c14" />
     <title>x-viewer – DWG / DXF / PDF Viewer</title>
@@ -37,12 +38,14 @@
         }
 
         .upload-overlay__name {
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
             color: var(--color-text-secondary);
             font-size: 12.5px;
-        }
-
-        .upload-overlay .tg-upload {
             pointer-events: auto;
+            cursor: pointer;
         }
 
 
@@ -53,7 +56,7 @@
             top: 56px;
             z-index: 12;
             padding: 6px;
-            background: rgba(19, 24, 38, 0.92);
+            background: var(--color-bg-card);
             backdrop-filter: saturate(150%) blur(10px);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-md);
@@ -103,25 +106,17 @@
 <body class="demo-shell" data-demo-title="DWG / DXF / PDF Viewer" data-demo-doc="https://docs.thingraph.site/guide/dwg">
     <div id="app" class="demo-viewport">
         <div id="myCanvas"></div>
-        <div class="upload-overlay">
-            <div id="currentFileName" class="upload-overlay__name"></div>
-            <div class="tg-upload" id="uploadBtn">
-                <button id="uploadModelFile" type="button" class="tg-btn tg-btn--primary" title="Choose one or more dwg/dxf/pdf files to load">
-                    <svg class="tg-icon" aria-hidden="true"><use href="./images/icons.svg#tabler-upload"></use></svg>
-                    <span>Open DWG / DXF / PDF</span>
-                </button>
-            </div>
+        <div class="upload-overlay" hidden>
+            <button type="button" id="currentFileName" class="upload-overlay__name" title="Open another file"></button>
         </div>
     </div>
     <script>
-        // Auto-detect environment and set import map for x-viewer packages
+        // Load public x-viewer packages from the CDN.
         (function() {
             const wl = window.location;
             const isDevEnv = false;
             const resolvePath = (pkgName) =>
-                isDevEnv
-                    ? `../packages/${pkgName}/dist/browser/index.js`
-                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
+                `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
 
             const corePath = resolvePath("core");
             const pluginsPath = resolvePath("plugins");
@@ -131,8 +126,8 @@
             importMap.type = "importmap";
             importMap.textContent = JSON.stringify({
                 imports: {
-                    "three": isDevEnv ? "../node_modules/three/build/three.module.js" : "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
-                    "three/": isDevEnv ? "../node_modules/three/" : "https://cdn.jsdelivr.net/npm/three@0.184.0/",
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+                    "three/": "https://cdn.jsdelivr.net/npm/three@0.184.0/",
                     "@x-viewer/dwg": resolvePath("dwg"),
                     "@x-viewer/core": corePath,
                     "@x-viewer/plugins": pluginsPath,
@@ -180,31 +175,7 @@
             enableLocalCache: false,
         };
         
-        // fix mobile markup toolbar
         const isMobile = /mobile/i.test(navigator.userAgent);
-        if (isMobile) {
-            viewerCfg.toolbarMenuConfig[ToolbarMenuId.Markup] = {
-                onClick: (viewer, toolbar) => {
-                    // decative measure
-                    viewer.deactivateMeasurement();
-                    viewer.toolbar?.updateMenu(ToolbarMenuId.Measure, { defaultActive: false });
-                    viewer.deactivateZoomRect();
-                    viewer.toolbar?.setActive(ToolbarMenuId.ZoomToRectangle, false);
-
-                    // show all markup first
-                    const markups = viewer.getMarkups();
-                    markups.forEach((m) => viewer.setMarkupVisibility(m.id, true));
-                    viewer.toolbar?.setActive(ToolbarMenuId.MarkupVisibility, false);
-
-                    viewer.activateMarkup(MarkupType.CloudLineRectangle);
-                    // hide main toolbar
-                    toolbar.hide();
-
-                    // show markup toolbar
-                    createMarkupToolbar();
-                },
-            }
-        }
 
         const viewer = new Viewer2d(viewerCfg);
         // const fontFiles = ["libs/fonts/NotoSansSC-Regular.otf"];
@@ -237,6 +208,32 @@
             },
         };
 
+        if (isMobile) {
+            menuConfig[ToolbarMenuId.Markup] = {
+                onClick: (viewer, toolbar) => {
+                    // Deactivate measurement before drawing markups.
+                    measurementPlugin.deactivate();
+                    toolbar?.updateMenu(ToolbarMenuId.Measure, { defaultActive: false });
+                    viewer.deactivateZoomRect();
+                    toolbar?.setActive(ToolbarMenuId.ZoomToRectangle, false);
+
+                    // show all markup first
+                    const markups = markupPlugin.getData();
+                    markups.forEach((m) => markupPlugin.setMarkupVisibility(m.id, true));
+                    toolbar?.setActive(ToolbarMenuId.MarkupVisibility, false);
+
+                    markupPlugin.activate();
+                    markupPlugin.setDrawType(MarkupType.CloudLineRectangle);
+                    // hide main toolbar
+                    toolbar.setVisible(false);
+
+                    // show markup toolbar
+                    createMarkupToolbar();
+                },
+            }
+        }
+
+
         new AxisGizmoPlugin(viewer, { ignoreZAxis: true });
         new BottomBarPlugin(viewer);
         const markupPlugin = new MarkupPlugin(viewer);
@@ -244,7 +241,8 @@
         new ScreenshotPlugin(viewer);
         new Settings2dPlugin(viewer, { visible: false });
         new StatsPlugin(viewer);
-        window.toolbarPlugin = new Viewer2dToolbarPlugin(viewer, { menuConfig });
+        const toolbarPlugin = new Viewer2dToolbarPlugin(viewer, { menuConfig });
+        window.toolbarPlugin = toolbarPlugin;
 
         const modelUploader = new LocalDxfUploader(viewer, { enableDragDropFile: true });
         const pdfWorker = "libs/pdf/pdf.worker.min.js";
@@ -269,7 +267,7 @@
         };
 
         mountUploadState(modelUploader, { kind: "2D drawing", sample: "./dxf_0.html", formats: "DWG, DXF and PDF" });
-        document.getElementById("uploadModelFile").onclick = function () {
+        document.getElementById("currentFileName").onclick = function () {
             modelUploader.openFileBrowserToUpload();
         };
         // document.getElementById("loadDxf").onclick = function () {
@@ -305,12 +303,12 @@
             const layoutName = viewer.getActiveLayoutName();
             newData.layoutName = layoutName;
             const index = markupData.findIndex(markup => markup.id === newData.id);
-            markupData.splice(index, 1, newData);
+            if (index >= 0) markupData.splice(index, 1, newData);
         })
         viewer.addEventListener(ViewerEvent.MarkupRemove, (data) => {
             console.log("MarkupRemoved", data);
             const index = markupData.findIndex(markup => markup.id === data.id);
-            markupData.splice(index, 1);
+            if (index >= 0) markupData.splice(index, 1);
         })
 
         viewer.addEventListener(ViewerEvent.MeasurementAdd, (data) => {
@@ -328,7 +326,7 @@
         viewer.addEventListener(ViewerEvent.MeasurementRemove, (data) => {
             console.log("MeasurementRemoved", data);
             const index = measurementData.findIndex(measurement => measurement.id === data.id);
-            measurementData.splice(index, 1);
+            if (index >= 0) measurementData.splice(index, 1);
         })
 
         // markup toolbar for mobile demo
@@ -364,14 +362,15 @@
                 item.appendChild(btn);
                 markupContainer.appendChild(item);
             })
-            markupContainer.addEventListener("touchend", (e) => {
+            markupContainer.addEventListener("click", (e) => {
+                if (!(e.target instanceof HTMLSpanElement) || !e.target.dataset.type) return;
                 if (e.target.dataset.type === "ClearMarkup") {
-                    viewer.clearMarkups();
+                    markupPlugin.clear();
                     return;
                 } else if (e.target.dataset.type === "QuitMarkup") {
-                    viewer.deactivateMarkup();
+                    markupPlugin.deactivate();
                     markupContainer.style.display = "none";
-                    viewer.toolbar.setVisible(true);
+                    toolbarPlugin.setVisible(true);
                     return;
                 }
                 if (lastTarget) {
@@ -381,7 +380,7 @@
                     e.target.classList.add("toolbar-item-active");
                 }
                 lastTarget = e.target;
-                viewer.activateMarkup(e.target.dataset.type);
+                markupPlugin.setDrawType(e.target.dataset.type);
             })
             document.body.appendChild(markupContainer);
         }
@@ -409,8 +408,8 @@
             button.style.cssText = `position: absolute;right: 5%; top: 5%;background-color: #000000;color: #ffffff;padding: 3px 10px;font-weight: bolder;`;
             viewer.widgetContainer.appendChild(button);
             button.style.display = "none";
-            button.addEventListener("touchstart", () => {
-                viewer.cancelMeasurement();
+            button.addEventListener("click", () => {
+                measurementPlugin.cancel();
             });
             return button;
         }

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <script src="./theme-boot.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090c14" />
     <title>x-viewer – PDF · vector drawing</title>
@@ -30,14 +31,12 @@
         <div id="myCanvas"></div>
     </div>
     <script>
-        // Auto-detect environment and set import map for x-viewer packages and pdfjs aliases
+        // Load public x-viewer packages from the CDN and local pdfjs aliases.
         (function () {
             const wl = window.location;
             const isDevEnv = false;
             const resolvePath = (pkgName) =>
-                isDevEnv
-                    ? `../packages/${pkgName}/dist/browser/index.js`
-                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
+                `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
 
             const corePath = resolvePath("core");
             const pluginsPath = resolvePath("plugins");
@@ -47,8 +46,8 @@
             importMap.type = "importmap";
             importMap.textContent = JSON.stringify({
                 imports: {
-                    "three": isDevEnv ? "../node_modules/three/build/three.module.js" : "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
-                    "three/": isDevEnv ? "../node_modules/three/" : "https://cdn.jsdelivr.net/npm/three@0.184.0/",
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+                    "three/": "https://cdn.jsdelivr.net/npm/three@0.184.0/",
                     "@x-viewer/dwg": resolvePath("dwg"),
                     "pdfjs-dist": "./libs/pdf/pdf.min.js",
                     "pdfjs-dist/build/pdf.worker.min.js": "./libs/pdf/pdf.worker.min.js",
@@ -63,7 +62,6 @@
     <script type="module">
         import {
             FontManager,
-            ProgressBar,
             Viewer2d,
         } from "@x-viewer/core";
         import {
@@ -91,6 +89,7 @@
             enableLayoutBar: true,
         };
         const viewer = new Viewer2d(viewerCfg);
+        window.viewer = viewer;
         // const fontFiles = ["libs/fonts/NotoSansSC-Regular.otf"];
         // const fontFiles = ["libs/fonts/NotoSansSC-Regular.otf"];
         const fontFiles = ["./libs/fonts/hershey-simplex.shx", "./libs/fonts/LiberationSans-Regular.ttf", "./libs/fonts/NotoSansSC-Regular.otf"];
@@ -132,7 +131,8 @@
         new ScreenshotPlugin(viewer);
         new Settings2dPlugin(viewer, { visible: false });
         new StatsPlugin(viewer);
-        window.toolbarPlugin = new Viewer2dToolbarPlugin(viewer, { menuConfig });
+        const toolbarPlugin = new Viewer2dToolbarPlugin(viewer, { menuConfig });
+        window.toolbarPlugin = toolbarPlugin;
 
         const modelCfg = {
             modelId: "rac_basic_sample_project",
@@ -143,20 +143,14 @@
             src: "./models/pdf/Inventor-203-054.pdf",
             merge: true,
         }
-        const loadingProgressBar = new ProgressBar(viewer.widgetContainer);
-        const progressItemId = "progressItemId_0";
-        loadingProgressBar.addProgressItem(progressItemId);
-
         const onProgress = (event) => {
             const progress = (event.loaded * 100) / event.total;
-            loadingProgressBar?.updateProgress(progressItemId, "Loading", progress);
             console.log(`[Demo] Loading '${modelCfg.modelId}' progress: ${progress.toFixed(1)}%`);
         };
         const pdfLoader = new PdfLoaderPlugin(viewer, { font: viewer.fontManager, pdfWorker: "libs/pdf/pdf.worker.min.js" });
         const model = await pdfLoader.loadAsync(modelCfg, onProgress);
         console.log(model);
         viewer.addModel(model);
-        loadingProgressBar.delayRemoveProgressItem(progressItemId);
 
         window.viewer = viewer;
 

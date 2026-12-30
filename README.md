@@ -10,9 +10,9 @@ Live examples showing how to view **2D DWG, DXF and PDF drawings** in the browse
 
 ## Before using the examples / 使用示例前
 
-The example code is MIT-licensed. Each dependency has its own license. You may embed the compiled proprietary core in commercial and closed-source apps at no charge. Some demos register the public DWG loader even when showing a DXF or PDF. For DXF alone, start with the example below.
+The example code is licensed under MITNC-1.0. Each dependency has its own license. You may embed the compiled proprietary core in commercial and closed-source apps at no charge. Some demos register the public DWG loader even when showing a DXF or PDF. For DXF alone, start with the example below.
 
-示例代码采用 MIT 许可，依赖分别适用各自的许可。编译后的专有核心包可免费嵌入商业和闭源产品。部分示例即使显示 DXF 或 PDF 也会注册公开 DWG 加载器。只需 DXF 时，可直接使用下方的接入示例。
+示例代码采用 MITNC-1.0 许可，依赖分别适用各自的许可。编译后的专有核心包可免费嵌入商业和闭源产品。部分示例即使显示 DXF 或 PDF 也会注册公开 DWG 加载器。只需 DXF 时，可直接使用下方的接入示例。
 
 The public `@x-viewer/dwg` package uses LibreDWG under **GPL-3.0-or-later**. For closed-source DWG, [contact Thingraph](mailto:thingraph@outlook.com) about a separate commercial parser and distribution terms. Installing the public package grants no commercial DWG license.
 
@@ -107,16 +107,16 @@ For the public LibreDWG implementation under **GPL-3.0-or-later**, follow the [D
 | Package | Description | License |
 |---|---|---|
 | `@x-viewer/core` | Core 2D/3D WebGL viewer engine (`Viewer2d`, `Viewer3d`, DXF parser) | Proprietary — **free for commercial use** (closed source; no reverse engineering or competing SDK resale) |
-| `@x-viewer/plugins` | Toolbar (built-in Tabler SVG icons), measurement, markup, layers, section, PDF/IFC/STEP/3DM loaders | MIT |
-| `@x-viewer/ui` | Reusable UI components and i18n helpers | MIT |
-| `@x-viewer/element` | `<x-viewer>` Web Component for any framework | MIT |
-| `@x-viewer/react` | React 18/19 component wrapper | MIT |
-| `@x-viewer/builder` | Parametric 3D scene utilities | MIT |
-| `@x-viewer/editor` | 2D/3D scene editor | MIT |
+| `@x-viewer/plugins` | Toolbar (built-in Tabler SVG icons), measurement, markup, layers, section, PDF/IFC/STEP/3DM loaders | MITNC-1.0 |
+| `@x-viewer/ui` | Reusable UI components and i18n helpers | MITNC-1.0 |
+| `@x-viewer/element` | `<x-viewer>` Web Component for any framework | MITNC-1.0 |
+| `@x-viewer/react` | React 18/19 component wrapper | MITNC-1.0 |
+| `@x-viewer/builder` | Parametric 3D scene utilities | MITNC-1.0 |
+| `@x-viewer/editor` | 2D/3D scene editor | MITNC-1.0 |
 | `@x-viewer/dwg` | Browser-side DWG support (Web Worker + WASM) | Public LibreDWG implementation under GPL-3.0-or-later |
 | `@x-viewer/compare` | Drawing revision comparison & PDF diff report | Private preview. Separate commercial or written evaluation agreement, including DXF-only comparison |
 
-Example code in this repository is licensed under the [MIT License](./LICENSE).
+Example code in this repository is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE).
 For details on Thingraph's commercial DWG parsing license (powered by MLightCAD `@mlightcad/dwg-converter`), see [DWG-LICENSE.md](./DWG-LICENSE.md).
 
 ---

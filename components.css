@@ -263,7 +263,7 @@
   padding: 0 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
-  background: #0d111b;
+  background: var(--color-input-bg);
   color: var(--color-text-primary);
   font-size: 13px;
   transition: border-color var(--transition-base);
@@ -381,7 +381,7 @@
   right: 12px !important;
 }
 
-/* JSONEditor dark theme overrides (used by dwg_json_viewer.html) */
+/* JSONEditor theme (used by dwg_json_viewer.html). Surfaces follow --color-*; syntax colors have a light variant. */
 div.jsoneditor {
   border-color: var(--color-border) !important;
   background-color: var(--color-bg-card) !important;
@@ -395,19 +395,21 @@ div.jsoneditor-menu {
 }
 
 div.jsoneditor-navigation-bar {
-  background-color: #0d111b !important;
+  background-color: var(--color-input-bg) !important;
   border-bottom: 1px solid var(--color-border) !important;
   color: var(--color-text-secondary) !important;
 }
 
 div.jsoneditor-tree,
-div.jsoneditor textarea.jsoneditor-text {
-  background-color: #0d111b !important;
+div.jsoneditor textarea.jsoneditor-text,
+div.jsoneditor-frame {
+  background-color: var(--color-input-bg) !important;
   color: var(--color-text-primary) !important;
 }
 
 div.jsoneditor-field,
-div.jsoneditor-value {
+div.jsoneditor-value,
+div.jsoneditor-readonly {
   color: var(--color-text-primary) !important;
 }
 
@@ -424,15 +426,33 @@ div.jsoneditor-value.jsoneditor-boolean {
 }
 
 div.jsoneditor-value.jsoneditor-null {
-  color: #9aa3b8 !important;
+  color: var(--color-text-secondary) !important;
 }
 
 tr.jsoneditor-highlight,
 tr.jsoneditor-selected {
-  background-color: rgba(124, 140, 255, 0.14) !important;
+  background-color: var(--color-primary-light) !important;
 }
 
 div.jsoneditor-search input {
-  background: #0d111b !important;
+  background: var(--color-input-bg) !important;
   color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+html[data-xv-theme="light"] div.jsoneditor-menu > button,
+html[data-xv-theme="light"] div.jsoneditor-menu > .jsoneditor-modes > button {
+  filter: invert(1);
+}
+
+html[data-xv-theme="light"] div.jsoneditor-value.jsoneditor-string {
+  color: #0f7a52 !important;
+}
+
+html[data-xv-theme="light"] div.jsoneditor-value.jsoneditor-number {
+  color: #6d28d9 !important;
+}
+
+html[data-xv-theme="light"] div.jsoneditor-value.jsoneditor-boolean {
+  color: #4b5cf0 !important;
 }

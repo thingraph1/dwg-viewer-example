@@ -11,6 +11,9 @@ html {
   color-scheme: dark;
   overflow-x: hidden;
 }
+html[data-xv-theme="light"] {
+  color-scheme: light;
+}
 blockquote, body, button, dd, dl, figure, form, h1, h2, h3, h4, h5, h6, input, legend, ol, p, pre, td, textarea, th, ul, xmp {
   margin: 0;
   padding: 0;

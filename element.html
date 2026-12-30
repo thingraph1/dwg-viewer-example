@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <script src="./theme-boot.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090c14" />
     <title>x-viewer – Web Component</title>
@@ -82,19 +83,17 @@
     ></x-viewer>
 
     <script>
-        // Auto-detect environment and set import map for x-viewer packages
+        // Load public x-viewer packages from the CDN.
         (function () {
             const wl = window.location;
             const isDevEnv = false;
             const resolvePath = (pkgName) =>
-                isDevEnv
-                    ? `../packages/${pkgName}/dist/browser/index.js`
-                    : `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
+                `https://cdn.jsdelivr.net/npm/@x-viewer/${pkgName}@latest/dist/browser/index.js`;
             const importMap = document.createElement("script");
             importMap.type = "importmap";
             importMap.textContent = JSON.stringify({
                 imports: {
-                    "three": isDevEnv ? "../node_modules/three/build/three.module.js" : "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
                     "@x-viewer/core": resolvePath("core"),
                     "@x-viewer/plugins": resolvePath("plugins"),
                     "@x-viewer/ui": resolvePath("ui"),

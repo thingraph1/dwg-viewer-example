@@ -1,6 +1,8 @@
 // Shared compact topbar injector for x-viewer demo pages.
 // Builds DOM nodes directly via createElement/textContent to match repository conventions.
 
+import { createThemeToggle } from "./theme.js";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const REPO_URL = "https://github.com/thingraph1/dwg-viewer-example";
 const DOCS_URL = "https://docs.thingraph.site/";
@@ -92,6 +94,7 @@ function mountTopbar() {
             }),
         );
     }
+    nav.append(createThemeToggle());
 
     header.append(left, nav);
     body.prepend(header);
