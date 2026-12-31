@@ -213,8 +213,8 @@
                 onClick: (viewer, toolbar) => {
                     // Deactivate measurement before drawing markups.
                     measurementPlugin.deactivate();
-                    toolbar?.updateMenu(ToolbarMenuId.Measure, { defaultActive: false });
                     viewer.deactivateZoomRect();
+                    toolbar?.updateMenu(ToolbarMenuId.Measure, { defaultActive: false });
                     toolbar?.setActive(ToolbarMenuId.ZoomToRectangle, false);
 
                     // show all markup first
